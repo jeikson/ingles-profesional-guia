@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Inglés Profesional — Guía de Estudio</title>
+<style>
+:root{--bg:#0a0f1f;--card:#111827;--card2:#1a2332;--a:#00d4aa;--a2:#7c5bf0;--t:#e8ecf5;--t2:#8892b0;--b:#4a9eff;--y:#f5c842;--o:#ff9f43;--r:#ff6b6b}
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--t);min-height:100vh}
+::selection{background:rgba(0,212,170,.25)}
+.topbar{background:linear-gradient(135deg,#0a1025,#14203a);padding:12px 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.06);position:sticky;top:0;z-index:100;flex-wrap:wrap;gap:8px}
+.topbar h1{font-size:17px;font-weight:800;background:linear-gradient(135deg,var(--a),#48dbfb);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.topbar .sub{font-size:10px;color:var(--t2);-webkit-text-fill-color:var(--t2)}
+.searchbox{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:8px 12px;color:var(--t);width:200px;font-size:12px;outline:none;transition:.3s}
+.searchbox:focus{border-color:var(--a);background:rgba(0,212,170,.05);width:240px}
+.searchbox::placeholder{color:var(--t2);opacity:.6}
+.nav{display:flex;gap:5px;padding:10px 20px;background:rgba(10,14,26,.95);border-bottom:1px solid rgba(255,255,255,.04);position:sticky;top:47px;z-index:99;overflow-x:auto}
+.nav-btn{padding:6px 14px;border-radius:8px;border:none;cursor:pointer;font-weight:600;font-size:11px;transition:.2s;background:var(--card);color:var(--t2);white-space:nowrap;flex-shrink:0}
+.nav-btn:hover{background:var(--card2);transform:translateY(-1px)}
+.nav-btn.active{background:linear-gradient(135deg,var(--a),#00b894);color:#0a0e1a;box-shadow:0 2px 12px rgba(0,212,170,.2)}
+.main{max-width:1000px;margin:0 auto;padding:14px 18px 50px}
+.unit{display:none;animation:fadeIn .3s}
+.unit.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.hero{background:linear-gradient(135deg,var(--card),#0e1729);border-radius:12px;padding:20px 24px;margin-bottom:14px;border:1px solid rgba(255,255,255,.05)}
+.hero h2{font-size:18px;font-weight:700;margin-bottom:5px}
+.hero h2 .c{color:var(--a)}
+.hero p{color:var(--t2);font-size:12px}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.badge{padding:3px 9px;border-radius:5px;font-size:10px;font-weight:500}
+.b1{background:rgba(0,212,170,.12);color:var(--a)}
+.b2{background:rgba(74,158,255,.12);color:var(--b)}
+.b3{background:rgba(124,91,240,.12);color:var(--a2)}
+.secc{background:var(--card);border-radius:12px;margin-bottom:10px;border:1px solid rgba(255,255,255,.04);overflow:hidden}
+.sech{display:flex;align-items:center;gap:8px;padding:12px 16px;cursor:pointer;user-select:none;transition:.15s;font-size:13px;font-weight:600}
+.sech:hover{background:rgba(255,255,255,.02)}
+.sech .arrow{font-size:10px;transition:.2s;width:16px;text-align:center;color:var(--a);flex-shrink:0}
+.sech .arrow.o{transform:rotate(90deg)}
+.sech .num{color:var(--a);font-weight:700;min-width:30px;font-size:12px}
+.secb{display:none;padding:0 16px 14px;border-top:1px solid rgba(255,255,255,.04);padding-top:10px}
+.secb.open{display:block}
+.stitle{padding:6px 10px;font-size:12px;font-weight:600;color:var(--t);background:var(--card2);border-radius:6px;margin:8px 0 6px;display:flex;align-items:center;gap:6px;border-left:3px solid var(--a)}
+.stitle.purple{border-left-color:var(--a2)}
+.stitle.orange{border-left-color:var(--o)}
+.stitle.yellow{border-left-color:var(--y)}
+.cbody{padding:2px 6px}
+.cbody p{font-size:12px;line-height:1.65;color:var(--t2);margin-bottom:6px}
+.cbody ul{list-style:none;padding:0 4px}
+.cbody ul li{font-size:12px;color:var(--t2);padding:3px 0 3px 18px;position:relative;line-height:1.5}
+.cbody ul li::before{content:"▸";position:absolute;left:2px;color:var(--a);font-weight:700}
+.tbl{overflow-x:auto;margin:6px 0;border-radius:6px;font-size:11px}
+.tbl table{width:100%;border-collapse:collapse}
+.tbl th{background:var(--card2);color:var(--a);padding:6px 10px;text-align:left;font-weight:600;border-bottom:1px solid rgba(0,212,170,.15);white-space:nowrap;font-size:11px}
+.tbl td{padding:5px 10px;border-bottom:1px solid rgba(255,255,255,.04);color:var(--t2);vertical-align:top}
+.tbl tr:hover td{background:rgba(0,212,170,.03)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0}
+.gitem{padding:8px 10px;background:var(--card2);border-radius:6px;border:1px solid rgba(255,255,255,.04)}
+.gitem .gl{color:var(--a);font-size:11px;font-weight:600;margin-bottom:2px}
+.gitem .gv{color:var(--t2);font-size:11px;line-height:1.4}
+.pwrap{display:flex;align-items:center;gap:10px;padding:10px 16px;background:var(--card);border-radius:12px;border:1px solid rgba(255,255,255,.04);margin:14px 0 6px}
+.pbar{flex:1;display:flex;gap:3px}
+.pdot{height:4px;border-radius:2px;flex:1;background:var(--card2);transition:.3s}
+.pdot.a{background:linear-gradient(90deg,var(--a),var(--b))}
+.nava{display:flex;gap:5px}
+.navb{width:28px;height:28px;border-radius:6px;border:1px solid rgba(255,255,255,.08);background:var(--card2);color:var(--t2);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:13px;transition:.15s}
+.navb:hover{background:var(--a);color:#0a0e1a;border-color:var(--a)}
+.st{position:fixed;bottom:20px;right:20px;width:36px;height:36px;border-radius:50%;background:var(--a);color:#0a0e1a;border:none;cursor:pointer;font-size:18px;opacity:0;transition:.3s;pointer-events:none;z-index:50;box-shadow:0 3px 12px rgba(0,212,170,.3)}
+.st.v{opacity:1;pointer-events:auto}
+.qans{padding:10px 14px;background:rgba(0,212,170,.1);border-left:3px solid var(--a);border-radius:0 6px 6px 0;font-size:13px;color:var(--a)!important;margin-top:4px}
+@media(max-width:768px){
+  .topbar{padding:10px 14px}.searchbox{width:100%}.searchbox:focus{width:100%}
+  .nav{top:42px;padding:8px 12px}
+  .main{padding:10px 12px}.hero{padding:14px 16px}.hero h2{font-size:15px}
+  .secc{padding:0}.sech{padding:10px 12px;font-size:12px}
+  .grid2{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div><h1>🇬🇧 Inglés Profesional</h1><div class="sub">Guía interactiva de estudio • 6 unidades • 60 preguntas</div></div>
+  <input class="searchbox" id="s" placeholder="🔍 Buscar..." oninput="su(this.value)">
+</div>
+<div class="nav" id="nav">
+  <button class="nav-btn active" onclick="x(0)"><b>U1</b> Present Simple &amp; Continuous</button>
+  <button class="nav-btn" onclick="x(1)"><b>U2</b> Questions, Quantity &amp; Connectors</button>
+  <button class="nav-btn" onclick="x(2)"><b>U3</b> Past Tenses &amp; Used to</button>
+  <button class="nav-btn" onclick="x(3)"><b>U4</b> Future, Comparatives &amp; Gerunds</button>
+  <button class="nav-btn" onclick="x(4)"><b>U5</b> Conditionals &amp; Relatives</button>
+  <button class="nav-btn" onclick="x(5)"><b>U6</b> Passive, Reported Speech &amp; Modals</button>
+  <button class="nav-btn" onclick="x(6)"><b>📝</b> Cuestionario completo</button>
+</div>
+<div class="main" id="m">
+
+<!-- ============ U1 ============ -->
+<div class="unit active" id="u0">
+<div class="hero"><h2>🇬🇧 <span class="c">U1:</span> Present Simple &amp; Present Continuous</h2><p>Presente simple, presente continuo, adverbios de frecuencia, gerundios, verbos estativos, verb to be, have got</p>
+<div class="badges"><span class="badge b1">📖 10 preguntas</span><span class="badge b2">✅ Con respuestas</span><span class="badge b3">⚡ Nivel básico</span></div></div>
+<div class="secc"><div class="sech" onclick="tsec(this)"><span class="arrow">▶</span><span class="num">📝</span>Cuestionario U1</div><div class="secb open"><div class="stitle purple">📝 Preguntas y respuestas correctas</div><div class="cbody"><div class="tbl"><table><tr><th>#</th><th>Pregunta</th><th>Respuesta correcta</th></tr>
+<tr><td>1</td><td>Choose the correct sentence in the Present Simple.</td><td>She always goes to the gym.</td></tr>
+<tr><td>2</td><td>Choose the right answer: She ___ a doctor.</td><td>She is a doctor.</td></tr>
+<tr><td>3</td><td>Choose the right answer: I ___ a pet.</td><td>All the above are correct.</td></tr>
+<tr><td>4</td><td>In which sentence is the adverb of frequency correctly placed?</td><td>They are never late for work.</td></tr>
+<tr><td>5</td><td>Which gerund form is correct?</td><td>Crying</td></tr>
+<tr><td>6</td><td>Which is NOT a use of the Present Continuous?</td><td>To talk about habits and routines.</td></tr>
+<tr><td>7</td><td>Which sentence correctly uses a stative verb?</td><td>I remember your name.</td></tr>
+<tr><td>8</td><td>Which sentence is in the Present Continuous?</td><td>He is studying for his exam.</td></tr>
+<tr><td>9</td><td>Which statement about 'to have got' is correct?</td><td>All the above are correct.</td></tr>
+<tr><td>10</td><td>Which sentence follows the spelling rules for 3rd person singular in Present Simple?</td><td>She watches TV in the evening.</td></tr>
+</table></div></div></div></div>
+</div>
+
+<!-- ============ U2 ============ -->
+<div class="unit" id="u1">
+<div class="hero"><h2>🇬🇧 <span class="c">U2:</span> Questions, Quantity &amp; Connectors</h2><p>Preferencias, some/any/no, wh-questions, conectores, preposiciones de tiempo, cuantificadores, pronombres posesivos</p>
+<div class="badges"><span class="badge b1">📖 10 preguntas</span><span class="badge b2">✅ Con respuestas</span><span class="badge b3">⚡ Nivel básico</span></div></div>
+<div class="secc"><div class="sech" onclick="tsec(this)"><span class="arrow">▶</span><span class="num">📝</span>Cuestionario U2</div><div class="secb open"><div class="stitle purple">📝 Preguntas y respuestas correctas</div><div class="cbody"><div class="tbl"><table><tr><th>#</th><th>Pregunta</th><th>Respuesta correcta</th></tr>
+<tr><td>1</td><td>Choose the correct sentence to express your preference.</td><td>I like pizza.</td></tr>
+<tr><td>2</td><td>Choose the correct sentence with some/any/no.</td><td>There is no milk in the fridge.</td></tr>
+<tr><td>3</td><td>Choose the correct wh-question.</td><td>Where are you going?</td></tr>
+<tr><td>4</td><td>Which sentence has the correct order of events using "first", "then", "however"?</td><td>First, we went to the store. Then, we bought some groceries. However, we forgot the milk.</td></tr>
+<tr><td>5</td><td>Complete: I have a meeting ___ Monday morning.</td><td>On</td></tr>
+<tr><td>6</td><td>Find the CORRECT sentence.</td><td>Are there any apples on the table?</td></tr>
+<tr><td>7</td><td>Find the INCORRECT question.</td><td>When she takes her last exam?</td></tr>
+<tr><td>8</td><td>What is the correct question to express quantity?</td><td>How many apples do you buy in the supermarket?</td></tr>
+<tr><td>9</td><td>What is the most appropriate connector for adding information?</td><td>Besides</td></tr>
+<tr><td>10</td><td>Which word is a possessive pronoun?</td><td>Theirs</td></tr>
+</table></div></div></div></div>
+</div>
+
+<!-- ============ U3 ============ -->
+<div class="unit" id="u2">
+<div class="hero"><h2>🇬🇧 <span class="c">U3:</span> Past Tenses &amp; Used to</h2><p>Preposiciones de lugar, question tags, pasado simple, pasado continuo, presente perfecto, used to</p>
+<div class="badges"><span class="badge b1">📖 10 preguntas</span><span class="badge b2">✅ Con respuestas</span><span class="badge b3">📈 Nivel intermedio</span></div></div>
+<div class="secc"><div class="sech" onclick="tsec(this)"><span class="arrow">▶</span><span class="num">📝</span>Cuestionario U3</div><div class="secb open"><div class="stitle purple">📝 Preguntas y respuestas correctas</div><div class="cbody"><div class="tbl"><table><tr><th>#</th><th>Pregunta</th><th>Respuesta correcta</th></tr>
+<tr><td>1</td><td>Choose the correct preposition of place: "The cat is ___ the sofa."</td><td>On</td></tr>
+<tr><td>2</td><td>Choose the correct question tag: "Let's go for a walk, ___?"</td><td>shall we</td></tr>
+<tr><td>3</td><td>Choose the correct question tag: "She didn't call you, ___?"</td><td>did she</td></tr>
+<tr><td>4</td><td>Choose the correct sentence in Past Simple.</td><td>They played football in the park last week.</td></tr>
+<tr><td>5</td><td>Choose the correct sentence in Past Simple.</td><td>We ate lunch at 2 p.m. yesterday.</td></tr>
+<tr><td>6</td><td>Choose the correct sentence using verb To Be in the past.</td><td>I was late for the meeting.</td></tr>
+<tr><td>7</td><td>Choose the sentence that is NOT correct in Past Continuous.</td><td>She were reading a book when I arrived.</td></tr>
+<tr><td>8</td><td>Complete in Present Perfect: "She ___ London several times."</td><td>has visited</td></tr>
+<tr><td>9</td><td>Complete: "She ___ Lilly yesterday, but she ___ her today."</td><td>saw / hasn't seen</td></tr>
+<tr><td>10</td><td>Complete: "When we were kids, we ___ cartoons every morning."</td><td>used to watch</td></tr>
+</table></div></div></div></div>
+</div>
+
+<!-- ============ U4 ============ -->
+<div class="unit" id="u3">
+<div class="hero"><h2>🇬🇧 <span class="c">U4:</span> Future, Comparatives &amp; Gerunds</h2><p>Futuro simple, imperativos, futuro perfecto, superlativos, comparativos, preposiciones de propósito/movimiento, presente simple para horarios, gerundios, adjetivos irregulares</p>
+<div class="badges"><span class="badge b1">📖 10 preguntas</span><span class="badge b2">✅ Con respuestas</span><span class="badge b3">📈 Nivel intermedio</span></div></div>
+<div class="secc"><div class="sech" onclick="tsec(this)"><span class="arrow">▶</span><span class="num">📝</span>Cuestionario U4</div><div class="secb open"><div class="stitle purple">📝 Preguntas y respuestas correctas</div><div class="cbody"><div class="tbl"><table><tr><th>#</th><th>Pregunta</th><th>Respuesta correcta</th></tr>
+<tr><td>1</td><td>Choose the correct form of future simple: "She ___ you as soon as she arrives."</td><td>will call</td></tr>
+<tr><td>2</td><td>Choose the correct imperative sentence.</td><td>Stop talking and listen carefully.</td></tr>
+<tr><td>3</td><td>Choose the correct sentence using the future perfect tense.</td><td>I will have finished my homework before 6 PM.</td></tr>
+<tr><td>4</td><td>Correct superlative adjective: "That was ___ movie I have ever seen!"</td><td>the funniest</td></tr>
+<tr><td>5</td><td>Correct comparative: "This hotel is ___ than the one we stayed in last year."</td><td>more expensive</td></tr>
+<tr><td>6</td><td>Fill in to express purpose: "This tool is useful ___ cutting paper."</td><td>for</td></tr>
+<tr><td>7</td><td>Preposition of movement: "She walked ___ the bridge to get to the other side."</td><td>across</td></tr>
+<tr><td>8</td><td>Present simple for scheduled events.</td><td>The train leaves at 8 AM.</td></tr>
+<tr><td>9</td><td>Correct verb form: "I like ___ my bills online."</td><td>paying</td></tr>
+<tr><td>10</td><td>Which is an irregular adjective?</td><td>better</td></tr>
+</table></div></div></div></div>
+</div>
+
+<!-- ============ U5 ============ -->
+<div class="unit" id="u4">
+<div class="hero"><h2>🇬🇧 <span class="c">U5:</span> Conditionals, Relatives &amp; Quantifiers</h2><p>Pronombres relativos, segundo/tercer condicional, too/enough, cuantificadores, demostrativos, adjetivos -ed/-ing</p>
+<div class="badges"><span class="badge b1">📖 10 preguntas</span><span class="badge b2">✅ Con respuestas</span><span class="badge b3">🔥 Nivel avanzado</span></div></div>
+<div class="secc"><div class="sech" onclick="tsec(this)"><span class="arrow">▶</span><span class="num">📝</span>Cuestionario U5</div><div class="secb open"><div class="stitle purple">📝 Preguntas y respuestas correctas</div><div class="cbody"><div class="tbl"><table><tr><th>#</th><th>Pregunta</th><th>Respuesta correcta</th></tr>
+<tr><td>1</td><td>Choose the correct relative pronoun.</td><td>She has a friend who works in a hospital.</td></tr>
+<tr><td>2</td><td>Choose the correct Second conditional sentence.</td><td>If I had a million dollars, I would buy a big house.</td></tr>
+<tr><td>3</td><td>Complete: "I can't buy this jacket because I don't have ___ money."</td><td>I can't buy this jacket because I don't have too much money.</td></tr>
+<tr><td>4</td><td>Complete with the correct demonstrative.</td><td>This book on the table is mine.</td></tr>
+<tr><td>5</td><td>Find the right relative pronoun.</td><td>I will never forget the day when I met my best friend.</td></tr>
+<tr><td>6</td><td>Find the correct sentence.</td><td>The dress is not big enough. It is too small for me.</td></tr>
+<tr><td>7</td><td>Which sentence follows the Third conditional structure?</td><td>If we had left earlier, we wouldn't have missed the flight.</td></tr>
+<tr><td>8</td><td>Which is the right quantifier?</td><td>There are too many people in the room. We need more space.</td></tr>
+<tr><td>9</td><td>Which sentence is correct? (adjetivos -ed / -ing)</td><td>I was very frightened after watching that horror film.</td></tr>
+<tr><td>10</td><td>Which sentence is correct? (whose)</td><td>My grandparents, whose house is in the countryside, love gardening.</td></tr>
+</table></div></div></div></div>
+</div>
+
+<!-- ============ U6 ============ -->
+<div class="unit" id="u5">
+<div class="hero"><h2>🇬🇧 <span class="c">U6:</span> Passive, Reported Speech &amp; Modals</h2><p>Voz pasiva, reported speech, much/many, cuantificadores, genitivo sajón, pronombres indefinidos, verbos modales, discurso directo e indirecto</p>
+<div class="badges"><span class="badge b1">📖 10 preguntas</span><span class="badge b2">✅ Con respuestas</span><span class="badge b3">🔥 Nivel avanzado</span></div></div>
+<div class="secc"><div class="sech" onclick="tsec(this)"><span class="arrow">▶</span><span class="num">📝</span>Cuestionario U6</div><div class="secb open"><div class="stitle purple">📝 Preguntas y respuestas correctas</div><div class="cbody"><div class="tbl"><table><tr><th>#</th><th>Pregunta</th><th>Respuesta correcta</th></tr>
+<tr><td>1</td><td>Choose the correct passive form: "The manager wrote the email."</td><td>The email was written by the manager.</td></tr>
+<tr><td>2</td><td>Choose the correct reported speech: Sarah said: "I called Mark yesterday."</td><td>Sarah said that she had called Mark the previous day.</td></tr>
+<tr><td>3</td><td>Choose the correct sentence using "much".</td><td>There is much information online.</td></tr>
+<tr><td>4</td><td>The agent in the passive voice uses the preposition:</td><td>by</td></tr>
+<tr><td>5</td><td>What is a quantifier?</td><td>A word that indicates quantity without an exact number.</td></tr>
+<tr><td>6</td><td>Which is an example of the Saxon genitive?</td><td>Maria's phone</td></tr>
+<tr><td>7</td><td>Which indefinite pronoun refers to people?</td><td>Nobody</td></tr>
+<tr><td>8</td><td>Which quantifier is used with countable nouns?</td><td>Many</td></tr>
+<tr><td>9</td><td>Which sentence correctly uses a modal verb?</td><td>You should take a break.</td></tr>
+<tr><td>10</td><td>Which type of speech uses quotation marks ("")?</td><td>Direct speech</td></tr>
+</table></div></div></div></div>
+</div>
+
+<!-- ============ CUESTIONARIO COMPLETO ============ -->
+<div class="unit" id="u6">
+<div class="hero"><h2>📝 <span class="c">Cuestionario completo:</span> 60 Preguntas con Respuesta</h2>
+<p>Todas las preguntas de las 6 unidades con su respuesta correcta para repasar.</p>
+<div class="badges"><span class="badge b1">📊 60 preguntas</span><span class="badge b2">✅ Con respuestas</span><span class="badge b3">📚 Todas las unidades</span></div></div>
+
+<div class="secc"><div class="sech" onclick="tsec(this)"><span class="arrow">▶</span><span class="num">U1</span>Present Simple &amp; Continuous</div><div class="secb">
+<div class="cbody">
+<div class="stitle purple">📝 Preguntas y respuestas correctas</div>
+<div class="tbl"><table><tr><th>#</th><th>Pregunta</th><th>Respuesta correcta</th></tr>
+<tr><td>1</td><td>Choose the correct sentence in the Present Simple.</td><td>She always goes to the gym.</td></tr>
+<tr><td>2</td><td>Choose the right answer: She ___ a doctor.</td><td>She is a doctor.</td></tr>
+<tr><td>3</td><td>Choose the right answer: I ___ a pet.</td><td>All the above are correct.</td></tr>
+<tr><td>4</td><td>In which sentence is the adverb of frequency correctly placed?</td><td>They are never late for work.</td></tr>
+<tr><td>5</td><td>Which gerund form is correct?</td><td>Crying</td></tr>
+<tr><td>6</td><td>Which is NOT a use of the Present Continuous?</td><td>To talk about habits and routines.</td></tr>
+<tr><td>7</td><td>Which sentence correctly uses a stative verb?</td><td>I remember your name.</td></tr>
+<tr><td>8</td><td>Which sentence is in the Present Continuous?</td><td>He is studying for his exam.</td></tr>
+<tr><td>9</td><td>Which statement about 'to have got' is correct?</td><td>All the above are correct.</td></tr>
+<tr><td>10</td><td>Which sentence follows the spelling rules for 3rd person singular in Present Simple?</td><td>She watches TV in the evening.</td></tr>
+</table></div></div></div></div>
+
+<div class="secc"><div class="sech" onclick="tsec(this)"><span class="arrow">▶</span><span class="num">U2</span>Questions, Quantity &amp; Connectors</div><div class="secb">
+<div class="cbody">
+<div class="tbl"><table><tr><th>#</th><th>Pregunta</th><th>Respuesta correcta</th></tr>
+<tr><td>1</td><td>Choose the correct sentence to express your preference.</td><td>I like pizza.</td></tr>
+<tr><td>2</td><td>Choose the correct sentence with some/any/no.</td><td>There is no milk in the fridge.</td></tr>
+<tr><td>3</td><td>Choose the correct wh-question.</td><td>Where are you going?</td></tr>
+<tr><td>4</td><td>Which sentence has the correct order of events using "first", "then", "however"?</td><td>First, we went to the store. Then, we bought some groceries. However, we forgot the milk.</td></tr>
+<tr><td>5</td><td>Complete: I have a meeting ___ Monday morning.</td><td>On</td></tr>
+<tr><td>6</td><td>Find the CORRECT sentence.</td><td>Are there any apples on the table?</td></tr>
+<tr><td>7</td><td>Find the INCORRECT question.</td><td>When she takes her last exam?</td></tr>
+<tr><td>8</td><td>What is the correct question to express quantity?</td><td>How many apples do you buy in the supermarket?</td></tr>
+<tr><td>9</td><td>What is the most appropriate connector for adding information?</td><td>Besides</td></tr>
+<tr><td>10</td><td>Which word is a possessive pronoun?</td><td>Theirs</td></tr>
+</table></div></div></div></div>
+
+<div class="secc"><div class="sech" onclick="tsec(this)"><span class="arrow">▶</span><span class="num">U3</span>Past Tenses &amp; Used to</div><div class="secb">
+<div class="cbody">
+<div class="tbl"><table><tr><th>#</th><th>Pregunta</th><th>Respuesta correcta</th></tr>
+<tr><td>1</td><td>Choose the correct preposition of place: "The cat is ___ the sofa."</td><td>On</td></tr>
+<tr><td>2</td><td>Choose the correct question tag: "Let's go for a walk, ___?"</td><td>shall we</td></tr>
+<tr><td>3</td><td>Choose the correct question tag: "She didn't call you, ___?"</td><td>did she</td></tr>
+<tr><td>4</td><td>Choose the correct sentence in Past Simple.</td><td>They played football in the park last week.</td></tr>
+<tr><td>5</td><td>Choose the correct sentence in Past Simple.</td><td>We ate lunch at 2 p.m. yesterday.</td></tr>
+<tr><td>6</td><td>Choose the correct sentence using verb To Be in the past.</td><td>I was late for the meeting.</td></tr>
+<tr><td>7</td><td>Choose the sentence that is NOT correct in Past Continuous.</td><td>She were reading a book when I arrived.</td></tr>
+<tr><td>8</td><td>Complete in Present Perfect: "She ___ London several times."</td><td>has visited</td></tr>
+<tr><td>9</td><td>Complete: "She ___ Lilly yesterday, but she ___ her today."</td><td>saw / hasn't seen</td></tr>
+<tr><td>10</td><td>Complete: "When we were kids, we ___ cartoons every morning."</td><td>used to watch</td></tr>
+</table></div></div></div></div>
+
+<div class="secc"><div class="sech" onclick="tsec(this)"><span class="arrow">▶</span><span class="num">U4</span>Future, Comparatives &amp; Gerunds</div><div class="secb">
+<div class="cbody">
+<div class="tbl"><table><tr><th>#</th><th>Pregunta</th><th>Respuesta correcta</th></tr>
+<tr><td>1</td><td>Choose the correct form of future simple: "She ___ you as soon as she arrives."</td><td>will call</td></tr>
+<tr><td>2</td><td>Choose the correct imperative sentence.</td><td>Stop talking and listen carefully.</td></tr>
+<tr><td>3</td><td>Choose the correct sentence using the future perfect tense.</td><td>I will have finished my homework before 6 PM.</td></tr>
+<tr><td>4</td><td>Correct superlative: "That was ___ movie I have ever seen!"</td><td>the funniest</td></tr>
+<tr><td>5</td><td>Correct comparative: "This hotel is ___ than the one we stayed in last year."</td><td>more expensive</td></tr>
+<tr><td>6</td><td>Fill in to express purpose: "This tool is useful ___ cutting paper."</td><td>for</td></tr>
+<tr><td>7</td><td>Preposition of movement: "She walked ___ the bridge to get to the other side."</td><td>across</td></tr>
+<tr><td>8</td><td>Present simple for scheduled events.</td><td>The train leaves at 8 AM.</td></tr>
+<tr><td>9</td><td>Correct verb form: "I like ___ my bills online."</td><td>paying</td></tr>
+<tr><td>10</td><td>Which is an irregular adjective?</td><td>better</td></tr>
+</table></div></div></div></div>
+
+<div class="secc"><div class="sech" onclick="tsec(this)"><span class="arrow">▶</span><span class="num">U5</span>Conditionals, Relatives &amp; Quantifiers</div><div class="secb">
+<div class="cbody">
+<div class="tbl"><table><tr><th>#</th><th>Pregunta</th><th>Respuesta correcta</th></tr>
+<tr><td>1</td><td>Choose the correct relative pronoun.</td><td>She has a friend who works in a hospital.</td></tr>
+<tr><td>2</td><td>Choose the correct Second conditional sentence.</td><td>If I had a million dollars, I would buy a big house.</td></tr>
+<tr><td>3</td><td>Complete: "I can't buy this jacket because I don't have ___ money."</td><td>I can't buy this jacket because I don't have too much money.</td></tr>
+<tr><td>4</td><td>Complete with the correct demonstrative.</td><td>This book on the table is mine.</td></tr>
+<tr><td>5</td><td>Find the right relative pronoun.</td><td>I will never forget the day when I met my best friend.</td></tr>
+<tr><td>6</td><td>Find the correct sentence.</td><td>The dress is not big enough. It is too small for me.</td></tr>
+<tr><td>7</td><td>Which sentence follows the Third conditional structure?</td><td>If we had left earlier, we wouldn't have missed the flight.</td></tr>
+<tr><td>8</td><td>Which is the right quantifier?</td><td>There are too many people in the room. We need more space.</td></tr>
+<tr><td>9</td><td>Which sentence is correct? (adjetivos -ed / -ing)</td><td>I was very frightened after watching that horror film.</td></tr>
+<tr><td>10</td><td>Which sentence is correct? (whose)</td><td>My grandparents, whose house is in the countryside, love gardening.</td></tr>
+</table></div></div></div></div>
+
+<div class="secc"><div class="sech" onclick="tsec(this)"><span class="arrow">▶</span><span class="num">U6</span>Passive, Reported Speech &amp; Modals</div><div class="secb">
+<div class="cbody">
+<div class="tbl"><table><tr><th>#</th><th>Pregunta</th><th>Respuesta correcta</th></tr>
+<tr><td>1</td><td>Choose the correct passive form: "The manager wrote the email."</td><td>The email was written by the manager.</td></tr>
+<tr><td>2</td><td>Choose the correct reported speech: Sarah said: "I called Mark yesterday."</td><td>Sarah said that she had called Mark the previous day.</td></tr>
+<tr><td>3</td><td>Choose the correct sentence using "much".</td><td>There is much information online.</td></tr>
+<tr><td>4</td><td>The agent in the passive voice uses the preposition:</td><td>by</td></tr>
+<tr><td>5</td><td>What is a quantifier?</td><td>A word that indicates quantity without an exact number.</td></tr>
+<tr><td>6</td><td>Which is an example of the Saxon genitive?</td><td>Maria's phone</td></tr>
+<tr><td>7</td><td>Which indefinite pronoun refers to people?</td><td>Nobody</td></tr>
+<tr><td>8</td><td>Which quantifier is used with countable nouns?</td><td>Many</td></tr>
+<tr><td>9</td><td>Which sentence correctly uses a modal verb?</td><td>You should take a break.</td></tr>
+<tr><td>10</td><td>Which type of speech uses quotation marks ("")?</td><td>Direct speech</td></tr>
+</table></div></div></div></div>
+</div>
+
+</div><!-- end main -->
+
+<script>
+var cu = 0;
+function x(i){
+  document.querySelectorAll('.unit').forEach(function(u){u.classList.remove('active')});
+  document.getElementById('u'+i).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(function(b){b.classList.remove('active')});
+  document.querySelectorAll('.nav-btn')[i].classList.add('active');
+  cu = i;
+}
+function tsec(e){
+  var a = e.querySelector('.arrow');
+  var b = e.nextElementSibling;
+  if(b.classList.contains('open')){b.classList.remove('open');a.classList.remove('o')}
+  else{b.classList.add('open');a.classList.add('o')}
+}
+function su(q){
+  q = q.toLowerCase().trim();
+  document.querySelectorAll('.unit').forEach(function(u,i){
+    var txt = u.innerText.toLowerCase();
+    if(!q || txt.indexOf(q) > -1){
+      u.style.display = 'block';
+    } else {
+      u.style.display = 'none';
+    }
+    if(!q){
+      u.style.display = i === cu ? 'block' : 'none';
+    }
+  });
+  if(!q){
+    document.querySelectorAll('.nav-btn').forEach(function(b,i){
+      b.classList.toggle('active', i === cu);
+    });
+  }
+}
+var st = document.createElement('button');
+st.className = 'st';
+st.innerHTML = '↑';
+st.onclick = function(){window.scrollTo({top:0,behavior:'smooth'})};
+document.body.appendChild(st);
+window.onscroll = function(){
+  st.classList.toggle('v', window.scrollY > 300);
+};
+// Abrir cuestionarios por defecto
+document.querySelectorAll('.unit .secc .secb').forEach(function(s){s.classList.add('open');s.previousElementSibling.querySelector('.arrow').classList.add('o')});
+</script>
+</body>
+</html>
